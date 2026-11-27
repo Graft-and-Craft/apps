@@ -33,6 +33,17 @@ class RepoTests(unittest.TestCase):
         with open(os.path.join(ROOT, "LICENSE")) as fh:
             self.assertIn("MIT License", fh.read())
 
+    def test_security_policy_names_the_private_reporting_channel(self):
+        with open(os.path.join(ROOT, "SECURITY.md")) as fh:
+            policy = fh.read()
+        self.assertIn("https://github.com/Graft-and-Craft/apps/security/advisories/new", policy)
+
+    def test_no_app_icon_script_writes_into_resources_png(self):
+        # Everything in Resources/ is copied into the app, so generated artwork lives in icon/.
+        for f in tracked():
+            if f.startswith("apps/") and "/Resources/" in f:
+                self.assertTrue(f.endswith(".icns"), f)
+
 
 if __name__ == "__main__":
     unittest.main()
