@@ -1,0 +1,11 @@
+{
+ "name": "{{NAME}}",
+ "slug": "{{SLUG}}",
+ "bundleId": "{{BUNDLE_ID}}",
+ "minimumSystem": "14.0",
+ "version": "1.0.0",
+ "build": 100,
+ "thread": {{THREAD}},
+ "summary": "{{SUMMARY}}",
+ "infoPlist": {"LSUIElement": true}
+}

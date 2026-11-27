@@ -19,11 +19,24 @@ def main(argv, root):
     b.add_argument("--site", help="turn on in-app updates from this site, e.g. http://localhost:3000")
     b.add_argument("--sign", help="signing identity (default: 'Graft & Craft Local' if set up, else ad-hoc)")
 
+    n = sub.add_parser("new", help="start a new app from templates/app")
+    n.add_argument("slug", help="lowercase-with-dashes; also the web address: /apps/<slug>")
+    n.add_argument("name", help='the name people see, e.g. "Menu Timer"')
+    n.add_argument("--thread", type=int, default=0, help="the request thread number on the site")
+    n.add_argument("--summary", default="", help="one line for the app page and README")
+
     args = parser.parse_args(argv)
     try:
         if args.cmd == "test":
             from . import testrun
             return testrun.run(root, args.tier, report=not args.no_report)
+        if args.cmd == "new":
+            from . import scaffold
+            path = scaffold.new(root, args.slug, args.name, thread=args.thread, summary=args.summary)
+            print(f"Created {path}\n\nNext:\n  ./gc build {args.slug} --install   # try it\n"
+                  f"  edit apps/{args.slug}/Sources/ and add checks to SelfTest.swift\n"
+                  f"  ./gc release {args.slug} 1.0.0      # when it's ready")
+            return 0
         if args.cmd == "build":
             from . import build
             path = build.build(root, args.slug, site=args.site, sign_identity=args.sign, install=args.install)
