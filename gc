@@ -1,0 +1,18 @@
+#!/usr/bin/env python3
+"""Graft & Craft apps: one command for every app in this repo.
+
+  ./gc new <slug> "<Display Name>"     scaffold a new app from template/ (see README)
+  ./gc build <slug> [--out DIR] [--install] [--site URL]
+  ./gc release <slug> <version>        publish a signed release + appcast to the releases folder
+  ./gc test [--tier fast|full]         the checks the git hooks run
+"""
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+
+from gctools import cli  # noqa: E402
+
+if __name__ == "__main__":
+    sys.exit(cli.main(sys.argv[1:], root=ROOT))
