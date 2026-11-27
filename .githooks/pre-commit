@@ -1,0 +1,10 @@
+#!/bin/sh
+# Fast checks before every commit: tooling unit tests + a typecheck of every app. A few seconds.
+# Enable once per clone: git config core.hooksPath .githooks
+# Skip in an emergency: git commit --no-verify (say why in the commit message).
+# Observe mode (new gates start this way): warn, don't block, when staged code carries the marker of a
+# temporary debugging aid.
+if git diff --cached -U0 -- '*.swift' '*.py' '*.sh' | grep -q '^+.*TEMPORARY DEBUG, NOT FOR COMMIT'; then
+  echo "warning: staged code contains 'TEMPORARY DEBUG, NOT FOR COMMIT'. Remove it before committing (this check only warns for now)." >&2
+fi
+exec ./gc test --tier fast --no-report

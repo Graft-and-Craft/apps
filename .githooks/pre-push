@@ -1,0 +1,25 @@
+#!/bin/sh
+# Checks before pushing, with a report in test-reports/: the full tier builds every app, runs its
+# --selftest, and builds a freshly scaffolded app from template/ (a few minutes).
+#
+# Skipped when the push only deletes remote branches or tags (git push origin --delete <name>):
+# no code reaches the remote, so there is nothing to test. Any push that sends commits still runs them.
+#
+# Git passes one line per ref on stdin: <local ref> <local sha> <remote ref> <remote sha>.
+# A deletion has a local sha of all zeros.
+
+sends_code=no
+refs=0
+while read -r local_ref local_sha remote_ref remote_sha; do
+  refs=$((refs + 1))
+  case "$local_sha" in
+    *[!0]*) sends_code=yes ;;
+  esac
+done
+
+if [ "$sends_code" = no ] && [ "$refs" -gt 0 ]; then
+  echo "pre-push: only deleting remote refs; skipping tests."
+  exit 0
+fi
+
+exec ./gc test --tier full
