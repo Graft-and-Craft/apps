@@ -1,0 +1,11 @@
+{
+ "name": "OpenClipboard",
+ "slug": "openclipboard",
+ "bundleId": "app.graftandcraft.openclipboard",
+ "minimumSystem": "14.0",
+ "version": "1.0.0",
+ "build": 100,
+ "thread": 1,
+ "summary": "Remembers your last 100 copies. Press ⌃⌘Z to paste any of them.",
+ "infoPlist": {"LSUIElement": true}
+}
