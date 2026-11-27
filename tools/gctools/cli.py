@@ -25,6 +25,12 @@ def main(argv, root):
     n.add_argument("--thread", type=int, default=0, help="the request thread number on the site")
     n.add_argument("--summary", default="", help="one line for the app page and README")
 
+    r = sub.add_parser("release", help="build, sign and publish a version into the releases folder")
+    r.add_argument("slug")
+    r.add_argument("version", help="must match app.json; notes come from apps/<slug>/releases/<version>.json")
+    r.add_argument("--site", help="where the feed and downloads live (default $GC_SITE or http://localhost:3000)")
+    r.add_argument("--out", help="releases folder (default $GC_RELEASES or ~/workspaces/graftandcraft-releases)")
+
     args = parser.parse_args(argv)
     try:
         if args.cmd == "test":
@@ -36,6 +42,11 @@ def main(argv, root):
             print(f"Created {path}\n\nNext:\n  ./gc build {args.slug} --install   # try it\n"
                   f"  edit apps/{args.slug}/Sources/ and add checks to SelfTest.swift\n"
                   f"  ./gc release {args.slug} 1.0.0      # when it's ready")
+            return 0
+        if args.cmd == "release":
+            from . import release
+            path = release.release(root, args.slug, args.version, out_root=args.out, site=args.site)
+            print(f"Published {args.slug} {args.version} -> {path}")
             return 0
         if args.cmd == "build":
             from . import build
