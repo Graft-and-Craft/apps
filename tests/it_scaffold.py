@@ -19,7 +19,7 @@ class ScaffoldedAppBuilds(unittest.TestCase):
                 os.symlink(os.path.join(ROOT, shared), os.path.join(root, shared))
             scaffold.new(root, "menu-timer", "Menu Timer")
             app = build.build(root, "menu-timer", out_dir=os.path.join(root, "out"),
-                              site="http://localhost:3000", sign_identity="-")
+                              site="http://localhost:3100", sign_identity="-")
             exe = os.path.join(app, "Contents", "MacOS", "MenuTimer")
             p = subprocess.run([exe, "--selftest"], capture_output=True, text=True, timeout=120)
             self.assertEqual(p.returncode, 0, p.stdout + p.stderr)

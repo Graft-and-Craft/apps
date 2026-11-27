@@ -73,9 +73,9 @@ class InfoPlistTests(unittest.TestCase):
             self.assertNotIn(key, p)
 
     def test_site_turns_on_updates_for_this_app(self):
-        p = apps.info_plist(self.root, self.app, site="http://localhost:3000")
-        self.assertEqual(p["SUFeedURL"], "http://localhost:3000/apps/alpha/appcast.xml")
-        self.assertEqual(p["GCAppPageURL"], "http://localhost:3000/apps/alpha")
+        p = apps.info_plist(self.root, self.app, site="http://localhost:3100")
+        self.assertEqual(p["SUFeedURL"], "http://localhost:3100/apps/alpha/appcast.xml")
+        self.assertEqual(p["GCAppPageURL"], "http://localhost:3100/apps/alpha")
         self.assertEqual(p["SUPublicEDKey"], "PUBKEY=")
         self.assertTrue(p["SUEnableAutomaticChecks"])
         self.assertFalse(p["SUAutomaticallyUpdate"])

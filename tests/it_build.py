@@ -17,7 +17,7 @@ class BuildOpenClipboard(unittest.TestCase):
     def setUpClass(cls):
         cls.out = tempfile.mkdtemp(prefix="gc-build-")
         # ad-hoc signing keeps the test off the keychain
-        cls.app = build.build(ROOT, "openclipboard", out_dir=cls.out, site="http://localhost:3000", sign_identity="-")
+        cls.app = build.build(ROOT, "openclipboard", out_dir=cls.out, site="http://localhost:3100", sign_identity="-")
         with open(os.path.join(cls.app, "Contents", "Info.plist"), "rb") as fh:
             cls.plist = plistlib.load(fh)
 
@@ -34,7 +34,7 @@ class BuildOpenClipboard(unittest.TestCase):
     def test_info_plist_comes_from_app_json_and_site(self):
         self.assertEqual(self.plist["CFBundleIdentifier"], "app.graftandcraft.openclipboard")
         self.assertEqual(self.plist["CFBundleShortVersionString"], "1.0.0")
-        self.assertEqual(self.plist["SUFeedURL"], "http://localhost:3000/apps/openclipboard/appcast.xml")
+        self.assertEqual(self.plist["SUFeedURL"], "http://localhost:3100/apps/openclipboard/appcast.xml")
         self.assertTrue(self.plist["LSUIElement"])
         self.assertIn("GCSourceFingerprint", self.plist)
 

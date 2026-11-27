@@ -31,7 +31,7 @@ class AppcastTests(unittest.TestCase):
         appcast.write_release(self.dir, rel, f'sparkle:edSignature="SIG{rel["build"]}==" length="{length}"')
 
     def feed(self):
-        appcast.regenerate(self.dir, site="http://localhost:3000", slug="alpha", name="Alpha", minimum_system="14.0")
+        appcast.regenerate(self.dir, site="http://localhost:3100", slug="alpha", name="Alpha", minimum_system="14.0")
         return ET.parse(os.path.join(self.dir, "appcast.xml")).getroot()
 
     def test_write_release_lays_out_the_folder_contract(self):
@@ -52,7 +52,7 @@ class AppcastTests(unittest.TestCase):
     def test_enclosure_points_at_the_site_download_route_with_signature(self):
         self.publish(release("1.0.0", 100), length=4321)
         enc = self.feed().find("./channel/item/enclosure")
-        self.assertEqual(enc.get("url"), "http://localhost:3000/download/alpha/1.0.0")
+        self.assertEqual(enc.get("url"), "http://localhost:3100/download/alpha/1.0.0")
         self.assertEqual(enc.get(f"{SPARKLE}edSignature"), "SIG100==")
         self.assertEqual(enc.get("length"), "4321")
 

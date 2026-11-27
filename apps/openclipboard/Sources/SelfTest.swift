@@ -227,11 +227,11 @@ enum SelfTest {
         check("no update items without a feed", !titles.contains("Check for Updates…"))
         check("the version item names the app", titles.first == "OpenClipboard 1.2.3")
         let page = CraftKit(info: ["CFBundleName": "OpenClipboard", "CFBundleShortVersionString": "1.2.3",
-                                   "GCAppPageURL": "http://localhost:3000/apps/openclipboard"])
+                                   "GCAppPageURL": "http://localhost:3100/apps/openclipboard"])
         check("an app page adds What's New and Suggest a Feature",
               page.menuItems().map(\.title).suffix(2) == ["What's New & Release Notes", "Suggest a Feature…"])
         check("Suggest a Feature opens the app page's suggest form",
-              page.suggestURL?.absoluteString == "http://localhost:3000/apps/openclipboard/suggest")
+              page.suggestURL?.absoluteString == "http://localhost:3100/apps/openclipboard/suggest")
 
         defaults.removePersistentDomain(forName: suite)
         print(failures == 0 ? "ALL PASSED" : "\(failures) FAILED")
