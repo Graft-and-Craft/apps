@@ -15,7 +15,7 @@ def gc(*args):
 class CliTests(unittest.TestCase):
     def test_lists_every_command(self):
         out = gc("--help").stdout
-        for cmd in ("test", "build"):
+        for cmd in ("test", "build", "new"):
             self.assertIn(cmd, out)
 
     def test_unknown_app_is_a_clear_error_not_a_traceback(self):
