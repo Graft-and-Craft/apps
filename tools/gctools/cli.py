@@ -16,7 +16,7 @@ def main(argv, root):
     b = sub.add_parser("build", help="build apps/<slug> into build/ (signed, with Sparkle inside)")
     b.add_argument("slug")
     b.add_argument("--install", action="store_true", help="quit the running copy, install to ~/Applications, open it")
-    b.add_argument("--site", help="turn on in-app updates from this site, e.g. http://localhost:3000")
+    b.add_argument("--site", help="turn on in-app updates from this site, e.g. http://localhost:3100")
     b.add_argument("--sign", help="signing identity (default: 'Graft & Craft Local' if set up, else ad-hoc)")
 
     n = sub.add_parser("new", help="start a new app from templates/app")
@@ -28,7 +28,7 @@ def main(argv, root):
     r = sub.add_parser("release", help="build, sign and publish a version into the releases folder")
     r.add_argument("slug")
     r.add_argument("version", help="must match app.json; notes come from apps/<slug>/releases/<version>.json")
-    r.add_argument("--site", help="where the feed and downloads live (default $GC_SITE or http://localhost:3000)")
+    r.add_argument("--site", help="where the feed and downloads live (default $GC_SITE or http://localhost:3100)")
     r.add_argument("--out", help="releases folder (default $GC_RELEASES or ~/workspaces/graftandcraft-releases)")
 
     args = parser.parse_args(argv)

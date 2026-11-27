@@ -13,7 +13,7 @@ enum SelfTest {
 
         // The menu: the app's items, then the Graft & Craft section, then Quit.
         let kit = CraftKit(info: ["CFBundleName": "{{NAME}}", "CFBundleShortVersionString": "1.0.0",
-                                  "GCAppPageURL": "http://localhost:3000/apps/{{SLUG}}"])
+                                  "GCAppPageURL": "http://localhost:3100/apps/{{SLUG}}"])
         let titles = AppMenu.build(kit: kit).items.map(\.title)
         check("the menu ends with Quit", titles.last == "Quit {{NAME}}")
         check("the menu shows the version", titles.contains("{{NAME}} 1.0.0"))

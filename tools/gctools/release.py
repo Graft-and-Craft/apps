@@ -19,7 +19,7 @@ import tempfile
 from . import appcast, apps
 from .apps import AppError
 
-DEFAULT_SITE = "http://localhost:3000"
+DEFAULT_SITE = "http://localhost:3100"
 DEFAULT_OUT = os.path.expanduser("~/workspaces/graftandcraft-releases")
 KEY_ACCOUNT = "graftandcraft"
 

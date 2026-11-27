@@ -50,7 +50,7 @@ class ReleaseTests(unittest.TestCase):
             json.dump(cfg, fh)
 
     def run_release(self, version="1.0.0"):
-        return release.release(self.root, "alpha", version, out_root=self.out, site="http://localhost:3000",
+        return release.release(self.root, "alpha", version, out_root=self.out, site="http://localhost:3100",
                                builder=fake_builder, signer=fake_signer, today="2026-11-27")
 
     def test_writes_the_folder_contract_and_the_feed(self):
@@ -63,6 +63,14 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(rel["ships"][0]["title"], "Pin clips")
         feed = ET.parse(os.path.join(self.out, "alpha", "appcast.xml")).getroot()
         self.assertEqual(len(feed.findall("./channel/item")), 1)
+
+    def test_default_site_is_the_local_website_on_3100(self):
+        os.environ.pop("GC_SITE", None)
+        release.release(self.root, "alpha", "1.0.0", out_root=self.out, builder=fake_builder,
+                        signer=fake_signer, today="2026-11-27")
+        feed = ET.parse(os.path.join(self.out, "alpha", "appcast.xml")).getroot()
+        self.assertEqual(feed.find("./channel/item/enclosure").get("url"),
+                         "http://localhost:3100/download/alpha/1.0.0")
 
     def test_version_must_match_app_json(self):
         with self.assertRaisesRegex(apps.AppError, "app.json"):
@@ -101,7 +109,7 @@ class ReleaseTests(unittest.TestCase):
         def broken(zip_path):
             raise RuntimeError("no key")
         with self.assertRaises(RuntimeError):
-            release.release(self.root, "alpha", "1.0.0", out_root=self.out, site="http://localhost:3000",
+            release.release(self.root, "alpha", "1.0.0", out_root=self.out, site="http://localhost:3100",
                             builder=fake_builder, signer=broken, today="2026-11-27")
         self.assertFalse(os.path.exists(os.path.join(self.out, "alpha", "1.0.0")))
 

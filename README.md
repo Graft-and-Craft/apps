@@ -56,7 +56,7 @@ The slug is also the app's web address: `graftandcraft.app/apps/<slug>`.
 
 This builds `build/Menu Timer.app`, quits the running copy, installs it to `~/Applications` and opens it.
 Without `--install` it only builds. A plain build has no update feed, so it never checks for updates;
-`--site http://localhost:3000` builds one that updates from the local website.
+`--site http://localhost:3100` builds one that updates from the local website.
 
 ## Test
 
@@ -77,7 +77,9 @@ build real apps and run their self-tests. Reports go to `test-reports/`, which g
 1. In `apps/<slug>/app.json`, set `version` (MAJOR.MINOR.PATCH, what people see) and raise `build`
    (a whole number that only goes up, what Sparkle compares).
 2. Write `apps/<slug>/releases/<version>.json`. `ships` names the requirements this version delivers,
-   so the website can mark them shipped in their threads:
+   so the website can mark them shipped in their threads. Each entry must be a requirement that is
+   Brewing or Picked on the app's thread, with its matching comment, or the website rejects the
+   release; work nobody filed a requirement for goes under `fixes` (or file the requirement first):
 
    ```json
    {"summary": "One line people read first.",
@@ -105,7 +107,7 @@ $GC_RELEASES/<slug>/            (default ~/workspaces/graftandcraft-releases)
 ```
 
 The website serves `appcast.xml` at `/apps/<slug>/appcast.xml` and the zip at
-`/download/<slug>/<version>`. Set `GC_SITE` (default `http://localhost:3000`) to build for another host.
+`/download/<slug>/<version>`. Set `GC_SITE` (default `http://localhost:3100`) to build for another host.
 
 ### The signing key
 

@@ -1,7 +1,5 @@
 {
  "summary": "The first release on Graft & Craft. OpenClipboard now keeps itself up to date.",
- "ships": [
-  {"requirement": "R-1", "thread": 1, "comment": "C-1", "title": "Update itself: check for updates, or install them automatically", "media": null}
- ],
- "fixes": []
+ "ships": [],
+ "fixes": ["Updates itself: Check for Updates… in the menu, or turn on Install Updates Automatically"]
 }
