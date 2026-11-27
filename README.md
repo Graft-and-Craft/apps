@@ -1,0 +1,130 @@
+# Graft & Craft apps
+
+Small, free, open-source Mac apps, each one built because someone asked for it on
+[graftandcraft.app](https://graftandcraft.app). People post a request, vote on its requirements,
+and the app gets built here.
+
+| App | What it does |
+|---|---|
+| [OpenClipboard](apps/openclipboard) | Remembers your last 100 copies. Press ⌃⌘Z to paste any of them. |
+
+Every app updates itself through [Sparkle](https://sparkle-project.org) and has the same
+Graft & Craft menu section: its version, Check for Updates…, Install Updates Automatically,
+What's New & Release Notes, and Suggest a Feature…. That shared part is **CraftKit**
+(`craftkit/Sources/CraftKit.swift`), compiled into every app.
+
+Everything builds with the Xcode Command Line Tools (`xcode-select --install`) and the system
+Python 3. No Xcode project, no package manager.
+
+## Set up a clone (once)
+
+```bash
+git config core.hooksPath .githooks
+```
+
+```bash
+tools/setup-signing.sh
+```
+
+The first turns on the git hooks: fast checks before each commit, the full suite before each push.
+The second makes a local signing certificate, "Graft & Craft Local", shared by every app here.
+macOS ties permissions such as Accessibility to the certificate, so with it an app keeps its
+permissions across rebuilds. Without it, builds are signed ad hoc and still run.
+
+## Start a new app
+
+```bash
+./gc new menu-timer "Menu Timer" --thread 7 --summary "A countdown in the menu bar."
+```
+
+That makes `apps/menu-timer/` from `templates/app/`:
+
+- `app.json`: name, bundle ID (`app.graftandcraft.<slug>`), minimum macOS, version, build,
+  the request thread, and any extra Info.plist keys
+- `Sources/main.swift`: a menu-bar app with the shared menu section already in place
+- `Sources/SelfTest.swift`: `--selftest` checks that the full test tier runs
+- `Resources/AppIcon.icns`: the Graft & Craft icon, until the app has its own
+- `releases/`: one notes file per version
+
+The slug is also the app's web address: `graftandcraft.app/apps/<slug>`.
+
+## Build and try it
+
+```bash
+./gc build menu-timer --install
+```
+
+This builds `build/Menu Timer.app`, quits the running copy, installs it to `~/Applications` and opens it.
+Without `--install` it only builds. A plain build has no update feed, so it never checks for updates;
+`--site http://localhost:3000` builds one that updates from the local website.
+
+## Test
+
+```bash
+./gc test
+```
+
+```bash
+./gc test --tier full
+```
+
+The fast tier (the pre-commit hook) runs the tooling unit tests (`tests/test_*.py`) and typechecks
+every app. The full tier (the pre-push hook) adds the integration tests (`tests/it_*.py`), which
+build real apps and run their self-tests. Reports go to `test-reports/`, which git ignores.
+
+## Release a version
+
+1. In `apps/<slug>/app.json`, set `version` (MAJOR.MINOR.PATCH, what people see) and raise `build`
+   (a whole number that only goes up, what Sparkle compares).
+2. Write `apps/<slug>/releases/<version>.json`. `ships` names the requirements this version delivers,
+   so the website can mark them shipped in their threads:
+
+   ```json
+   {"summary": "One line people read first.",
+    "ships": [{"requirement": "R-3", "thread": 1, "comment": "C-12", "title": "Pin clips", "media": null}],
+    "fixes": ["The strip no longer flickers on a second screen"]}
+   ```
+
+3. Publish:
+
+   ```bash
+   ./gc release <slug> <version>
+   ```
+
+`gc release` refuses a version that doesn't match `app.json`, a version already published, a build
+number that doesn't go up, and missing notes. It builds with the update feed on, zips the app, signs
+the zip with the Sparkle key, and writes:
+
+```
+$GC_RELEASES/<slug>/            (default ~/workspaces/graftandcraft-releases)
+  appcast.xml                   the Sparkle feed, newest first
+  <version>/<App>-<version>.zip
+  <version>/release.json        notes + app, version, build, date
+  <version>/notes.html          shown in the update window
+  <version>/signature.txt
+```
+
+The website serves `appcast.xml` at `/apps/<slug>/appcast.xml` and the zip at
+`/download/<slug>/<version>`. Set `GC_SITE` (default `http://localhost:3000`) to build for another host.
+
+### The signing key
+
+Updates are signed with an EdDSA key. The public half is `keys/sparkle-ed25519.pub` and goes into
+every app. The private half stays in the maintainer's login keychain (account `graftandcraft`) and is
+never committed or exported; `vendor/sparkle/bin/sign_update` reads it from there.
+
+## Layout
+
+```
+apps/<slug>/          one folder per app
+craftkit/             code every app shares (updates, the Graft & Craft menu section)
+templates/app/        what ./gc new copies
+tools/gctools/        the ./gc commands (Python standard library only)
+tests/                test_*.py fast, it_*.py full
+vendor/sparkle/       Sparkle 2.10.1 framework and its signing tools
+keys/                 the public update key
+```
+
+## License
+
+MIT, see [LICENSE](LICENSE). Sparkle keeps its own license, in `vendor/sparkle/LICENSE`.
