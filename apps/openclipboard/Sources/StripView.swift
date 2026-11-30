@@ -190,7 +190,7 @@ struct StripView: View {
 
     private var hints: some View {
         HStack(spacing: 14) {
-            if !Paster.isTrusted {
+            if !Paster.isTrusted && !Demo.isOn {  // the demo shows the strip as it looks once set up
                 Text("Auto-paste is off: picking copies, then press ⌘V")
                     .foregroundStyle(.orange)
             }

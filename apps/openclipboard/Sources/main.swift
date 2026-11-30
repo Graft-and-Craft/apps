@@ -11,7 +11,9 @@ enum DockSetting {
 
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
-    private let store = ClipboardStore()
+    /// `--demo` swaps in a made-up history (see Demo); the real library is never opened.
+    private let store = Demo.isOn ? Demo.makeStore() : ClipboardStore()
+    private var demoQuit: DispatchSourceSignal?
     private lazy var strip = StripController(store: store)
     private let setup = SetupWindowController()
     private var hotKey: HotKey?
@@ -26,6 +28,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if let i = args.firstIndex(of: "--report-access"), i + 1 < args.count {
             try? "accessibility=\(Paster.isTrusted)\n".write(toFile: args[i + 1], atomically: true, encoding: .utf8)
             NSApp.terminate(nil)
+            return
+        }
+
+        if Demo.isOn {
+            showDemo()
             return
         }
 
@@ -71,6 +78,31 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         ShortcutStore.shared.set(shortcut)
         return true
+    }
+
+    /// The demo shows the strip and nothing else: no hotkey, no menu-bar item, no updates, no
+    /// clipboard watching. With `--demo-shot <file>` it draws the strip into that PNG and quits
+    /// (`./gc screenshot`); otherwise quit it with SIGTERM. Either way its temp history is removed.
+    private func showDemo() {
+        strip.show()
+        let directory = store.directory
+        if let shot = Demo.shotPath {
+            let backdrop = Demo.backdrop(behind: strip.demoWindow)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [strip] in
+                let ok = Demo.capture([strip.demoWindow, backdrop], to: shot)
+                try? FileManager.default.removeItem(at: directory)
+                exit(ok ? 0 : 1)
+            }
+            return
+        }
+        signal(SIGTERM, SIG_IGN)
+        let source = DispatchSource.makeSignalSource(signal: SIGTERM, queue: .main)
+        source.setEventHandler {
+            try? FileManager.default.removeItem(at: directory)
+            exit(0)
+        }
+        source.resume()
+        demoQuit = source
     }
 
     /// Opening the app again (Spotlight, Finder) while it is running shows the strip.
@@ -232,6 +264,6 @@ MainActor.assumeIsolated {
     let app = NSApplication.shared
     let delegate = AppDelegate()
     app.delegate = delegate
-    app.setActivationPolicy(DockSetting.policy)
+    app.setActivationPolicy(Demo.isOn ? .accessory : DockSetting.policy)
     app.run()
 }

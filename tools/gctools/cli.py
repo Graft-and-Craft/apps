@@ -31,6 +31,10 @@ def main(argv, root):
     r.add_argument("--site", help="where the feed and downloads live (default $GC_SITE or http://localhost:3100)")
     r.add_argument("--out", help="releases folder (default $GC_RELEASES or ~/workspaces/graftandcraft-releases)")
 
+    s = sub.add_parser("screenshot", help="capture the app running on made-up data (--demo) into apps/<slug>/screenshots/")
+    s.add_argument("slug")
+    s.add_argument("--out", help="where to write the PNG (default apps/<slug>/screenshots/demo.png)")
+
     args = parser.parse_args(argv)
     try:
         if args.cmd == "test":
@@ -47,6 +51,10 @@ def main(argv, root):
             from . import release
             path = release.release(root, args.slug, args.version, out_root=args.out, site=args.site)
             print(f"Published {args.slug} {args.version} -> {path}")
+            return 0
+        if args.cmd == "screenshot":
+            from . import screenshot
+            print(screenshot.screenshot(root, args.slug, out=args.out))
             return 0
         if args.cmd == "build":
             from . import build

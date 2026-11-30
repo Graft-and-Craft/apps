@@ -233,6 +233,20 @@ enum SelfTest {
         check("Suggest a Feature opens the app page's suggest form",
               page.suggestURL?.absoluteString == "http://localhost:3100/apps/openclipboard/suggest")
 
+        // --demo (screenshots): a made-up history in a temp folder, never the real library
+        let demo = Demo.makeStore()
+        check("the demo history lives in a temp folder, not Application Support",
+              demo.directory.path.hasPrefix(FileManager.default.temporaryDirectory.path)
+                  && demo.directory != ClipboardStore.defaultDirectory())
+        check("the demo history shows every kind of card",
+              Set(demo.items(in: nil).map(\.kind)) == Set(ClipKind.allCases))
+        check("the demo has a pinboard with something pinned",
+              demo.pinboards.count == 1 && !demo.items(in: demo.pinboards[0].id).isEmpty)
+        check("the demo image and file exist on disk",
+              demo.items.compactMap { demo.imageURL(for: $0) }.allSatisfy { FileManager.default.fileExists(atPath: $0.path) }
+                  && demo.items.flatMap { $0.filePaths ?? [] }.allSatisfy { FileManager.default.fileExists(atPath: $0) })
+        try? FileManager.default.removeItem(at: demo.directory)
+
         defaults.removePersistentDomain(forName: suite)
         print(failures == 0 ? "ALL PASSED" : "\(failures) FAILED")
         return failures == 0 ? 0 : 1

@@ -4,6 +4,7 @@
   ./gc new <slug> "<Display Name>"     scaffold a new app from template/ (see README)
   ./gc build <slug> [--out DIR] [--install] [--site URL]
   ./gc release <slug> <version>        publish a signed release + appcast to the releases folder
+  ./gc screenshot <slug>               the app on made-up data, into apps/<slug>/screenshots/
   ./gc test [--tier fast|full]         the checks the git hooks run
 """
 import os
