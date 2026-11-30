@@ -8,6 +8,8 @@ and the app gets built here.
 |---|---|
 | [OpenClipboard](apps/openclipboard) | Remembers your last 100 copies. Press ⌃⌘Z to paste any of them. |
 
+![OpenClipboard's strip of recent copies: a link, code, a message, a colour, a picture and an address](apps/openclipboard/screenshots/demo.png)
+
 Every app updates itself through [Sparkle](https://sparkle-project.org) and has the same
 Graft & Craft menu section: its version, Check for Updates…, Install Updates Automatically,
 What's New & Release Notes, and Suggest a Feature…. That shared part is **CraftKit**
@@ -57,6 +59,17 @@ The slug is also the app's web address: `graftandcraft.app/apps/<slug>`.
 This builds `build/Menu Timer.app`, quits the running copy, installs it to `~/Applications` and opens it.
 Without `--install` it only builds. A plain build has no update feed, so it never checks for updates;
 `--site http://localhost:3100` builds one that updates from the local website.
+
+## Screenshot it
+
+```bash
+./gc screenshot menu-timer
+```
+
+Runs a scratch build with `--demo-shot`, which shows the app over made-up data, draws its own window
+into `apps/menu-timer/screenshots/demo.png` and quits. It never reads your real data, and it needs no
+Screen Recording permission because an app may capture its own windows. The app needs a demo mode for
+this: see `apps/openclipboard/Sources/Demo.swift`. The window shows for about a second.
 
 ## Test
 

@@ -134,6 +134,9 @@ final class StripController {
 
     var isVisible: Bool { panel.isVisible }
 
+    /// For `--demo-shot`: the strip's window, so the demo can put a backdrop behind it and capture both.
+    var demoWindow: NSWindow { panel }
+
     func toggle() {
         isVisible ? hide() : show()
     }
