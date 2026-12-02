@@ -1,7 +1,7 @@
 # Graft & Craft apps
 
 Small, free, open-source Mac apps, each one built because someone asked for it on
-[graftandcraft.app](https://graftandcraft.app). People post a request, vote on its requirements,
+[graftandcraft.app](https://graftandcraft.app). People post a request, like it and add the features it should have,
 and the app gets built here.
 
 | App | What it does |
@@ -89,10 +89,11 @@ build real apps and run their self-tests. Reports go to `test-reports/`, which g
 
 1. In `apps/<slug>/app.json`, set `version` (MAJOR.MINOR.PATCH, what people see) and raise `build`
    (a whole number that only goes up, what Sparkle compares).
-2. Write `apps/<slug>/releases/<version>.json`. `ships` names the requirements this version delivers,
-   so the website can mark them shipped in their threads. Each entry must be a requirement that is
-   Brewing or Picked on the app's thread, with its matching comment, or the website rejects the
-   release; work nobody filed a requirement for goes under `fixes` (or file the requirement first):
+2. Write `apps/<slug>/releases/<version>.json`. `ships` names the features this version builds, so
+   the website can mark them built on the app's request. Each entry must be a feature that is still
+   Crafting on that request (`requirement` is its `R-` number, `thread` the request, `comment` the
+   reply it came with), or the website rejects the release; work nobody suggested as a feature goes
+   under `fixes` (or suggest the feature on the site first):
 
    ```json
    {"summary": "One line people read first.",
