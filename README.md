@@ -7,16 +7,16 @@ and the app gets built here.
 | App | What it does |
 |---|---|
 | [OpenClipboard](apps/openclipboard) | Remembers your last 100 copies. Press ⌃⌘Z to paste any of them. |
-| [Eject It](apps/eject-it) | Shows what's using a disk, so you can eject it. |
-| [PagePile](apps/pagepile) | Puts pictures and PDFs into one PDF, in the order you choose. |
-| [WhatsBusy](apps/whatsbusy) | Shows what's keeping your Mac busy, in plain words. |
-| [PortList](apps/portlist) | Shows which app is using each port, and stops it. |
-| [HiddenSwitches](apps/hiddenswitches) | Mac settings that otherwise need Terminal, as switches you can undo. |
-| [KeepMic](apps/keepmic) | Keeps your Mac's microphone when AirPods connect, so they keep their full sound. |
-| [DiffDrop](apps/diffdrop) | Shows what changed between two files or two folders. |
-| [NextPic](apps/nextpic) | Open one picture, then see the whole folder with the arrow keys. |
-| [CleanZip](apps/cleanzip) | Makes zips without the extra Mac files, and clears them off USB sticks. |
-| [SpaceBack](apps/spaceback) | Shows what's filling your Mac, and moves what's safe to the Trash. |
+| [Eject It](apps/eject-it) | Shows what's keeping a disk busy. Quit that program, then eject the disk. |
+| [PagePile](apps/pagepile) | Turns pictures and PDFs into one PDF. Drop them, put them in order, save. |
+| [WhatsBusy](apps/whatsbusy) | Shows what's keeping your Mac busy. Each program is explained in plain words. |
+| [PortList](apps/portlist) | Shows which app is using each port. Open it, copy its address or stop it. |
+| [HiddenSwitches](apps/hiddenswitches) | Mac settings that need Terminal, as switches. Off puts back what you had. |
+| [KeepMic](apps/keepmic) | Keeps your microphone when AirPods connect. The AirPods then keep their full sound. |
+| [DiffDrop](apps/diffdrop) | Shows what changed between two files. Works for folders, PDF and Word files too. |
+| [NextPic](apps/nextpic) | Shows the next picture with the arrow keys. Open one, and see the whole folder. |
+| [CleanZip](apps/cleanzip) | Makes zips without the extra Mac files. Clears them off USB sticks too. |
+| [SpaceBack](apps/spaceback) | Shows what's filling your Mac. Moves what's safe to clear to the Trash. |
 
 ![OpenClipboard's strip of recent copies: a link, code, a message, a colour, a picture and an address](apps/openclipboard/screenshots/demo.png)
 

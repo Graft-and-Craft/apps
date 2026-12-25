@@ -16,7 +16,7 @@ Click the icon in the menu bar for every server on your Mac: the port, what it i
 ## Good to know
 
 - macOS 14 or later
-- Needs no permissions
+- Asks for no permissions
 - Doesn't name programs run by macOS or another user; says the port is in use
 
 ## Why it exists

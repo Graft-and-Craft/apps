@@ -5,7 +5,7 @@
  "minimumSystem": "14.0",
  "version": "1.0.0",
  "build": 100,
- "summary": "Shows what's using a disk. Quit it there, then eject.",
+ "summary": "Shows what's keeping a disk busy. Quit that program, then eject the disk.",
  "infoPlist": {
   "LSUIElement": true
  }

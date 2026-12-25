@@ -16,7 +16,7 @@ Click the dial in the menu bar for the programs using the most processor time. E
 ## Good to know
 
 - macOS 14 or later
-- Needs no permissions
+- Asks for no permissions
 - Measures only while its panel is open
 
 ## Why it exists

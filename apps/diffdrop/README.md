@@ -4,7 +4,7 @@ Shows what changed between two files. Works for folders, PDF and Word files too.
 
 ![DiffDrop with made-up data](screenshots/demo.png)
 
-Drop two files or two folders. Text, code, PDF and Word files are shown side by side with the changed words marked, pictures next to each other, and folders as a list of what's changed, missing or new.
+Drop two files or two folders to compare them. Text, code, PDF and Word files are shown side by side with the changed words marked, pictures next to each other, and folders as a list of what's changed, missing or new.
 
 ## What it does
 

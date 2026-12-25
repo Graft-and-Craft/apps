@@ -1,6 +1,6 @@
 # Eject It
 
-Shows what's using a disk. Quit it there, then eject.
+Shows what's keeping a disk busy. Quit that program, then eject the disk.
 
 ![Eject It with made-up data](screenshots/demo.png)
 
@@ -16,7 +16,7 @@ Click the eject icon in the menu bar and you see every USB stick, external drive
 ## Good to know
 
 - macOS 14 or later
-- Needs no permissions
+- Asks for no permissions
 - Can't name programs that belong to macOS or another user until you try to eject
 
 ## Why it exists

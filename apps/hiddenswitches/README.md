@@ -17,7 +17,7 @@ Mac settings that need Terminal, as switches. Off puts back what you had.
 ## Good to know
 
 - macOS 14 or later
-- Needs no permissions
+- Asks for no permissions
 - Some switches work after you log out and in; each one says so
 
 ## Why it exists
