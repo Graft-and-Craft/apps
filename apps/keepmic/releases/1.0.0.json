@@ -1,0 +1,10 @@
+{
+ "summary": "The first release.",
+ "ships": [],
+ "fixes": [
+  "Your own order of microphones",
+  "Switches back when headphones take over",
+  "Use Now, for one call with another microphone",
+  "New Bluetooth microphones go last by themselves"
+ ]
+}

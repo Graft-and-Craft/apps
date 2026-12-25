@@ -1,0 +1,11 @@
+{
+ "summary": "The first release.",
+ "ships": [],
+ "fixes": [
+  "Mix JPEG, PNG, HEIC and PDF in one file",
+  "Move, turn and remove single pages",
+  "Fit pictures on US Letter or A4, or keep their own size",
+  "Smaller file: pictures at 150 dots per inch, for email",
+  "Save as one picture, stacked or side by side"
+ ]
+}

@@ -13,6 +13,7 @@ import subprocess
 import sys
 import time
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 
 
 def _unit(root, pattern):
@@ -26,9 +27,14 @@ def _unit(root, pattern):
 def _typecheck_apps(root):
     from . import apps
     lines, ok = [], True
-    for app in apps.all_apps(root):
-        cmd = apps.swiftc_typecheck_cmd(root, app)
-        p = subprocess.run(cmd, cwd=root, capture_output=True, text=True)
+
+    def check(app):
+        return app, subprocess.run(apps.swiftc_typecheck_cmd(root, app), cwd=root, capture_output=True, text=True)
+
+    # Four at a time: one after another, a dozen apps take minutes.
+    with ThreadPoolExecutor(4) as pool:
+        checked = list(pool.map(check, apps.all_apps(root)))
+    for app, p in checked:
         good = p.returncode == 0
         ok &= good
         lines.append(f"{'PASS' if good else 'FAIL'}  typecheck {app.slug}" + ("" if good else "\n" + p.stderr[-2000:]))

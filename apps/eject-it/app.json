@@ -1,0 +1,12 @@
+{
+ "name": "Eject It",
+ "slug": "eject-it",
+ "bundleId": "app.graftandcraft.eject-it",
+ "minimumSystem": "14.0",
+ "version": "1.0.0",
+ "build": 100,
+ "summary": "Shows what's using a disk. Quit it there, then eject.",
+ "infoPlist": {
+  "LSUIElement": true
+ }
+}

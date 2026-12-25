@@ -1,0 +1,10 @@
+{
+ "summary": "The first release.",
+ "ships": [],
+ "fixes": [
+  "Names the tool behind the port, not only “node”",
+  "Open in the browser, copy the address, or stop it",
+  "Marks servers that other devices on your network can reach, and copies the address a phone can open",
+  "Type a port to see who has it, or that it's free"
+ ]
+}

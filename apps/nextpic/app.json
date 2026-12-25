@@ -1,0 +1,34 @@
+{
+ "name": "NextPic",
+ "slug": "nextpic",
+ "bundleId": "app.graftandcraft.nextpic",
+ "minimumSystem": "14.0",
+ "version": "1.0.0",
+ "build": 100,
+ "summary": "Shows the next picture with the arrow keys. Open one, and see the whole folder.",
+ "infoPlist": {
+  "CFBundleDocumentTypes": [
+   {
+    "CFBundleTypeName": "Pictures",
+    "CFBundleTypeRole": "Viewer",
+    "LSHandlerRank": "Alternate",
+    "LSItemContentTypes": [
+     "public.image"
+    ]
+   },
+   {
+    "CFBundleTypeName": "Folders",
+    "CFBundleTypeRole": "Viewer",
+    "LSHandlerRank": "None",
+    "LSItemContentTypes": [
+     "public.folder"
+    ]
+   }
+  ],
+  "NSDownloadsFolderUsageDescription": "NextPic shows the other pictures in the folder.",
+  "NSDesktopFolderUsageDescription": "NextPic shows the other pictures in the folder.",
+  "NSDocumentsFolderUsageDescription": "NextPic shows the other pictures in the folder.",
+  "NSRemovableVolumesUsageDescription": "NextPic shows the other pictures in the folder.",
+  "NSNetworkVolumesUsageDescription": "NextPic shows the other pictures in the folder."
+ }
+}

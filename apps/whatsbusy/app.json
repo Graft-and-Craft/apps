@@ -1,0 +1,12 @@
+{
+ "name": "WhatsBusy",
+ "slug": "whatsbusy",
+ "bundleId": "app.graftandcraft.whatsbusy",
+ "minimumSystem": "14.0",
+ "version": "1.0.0",
+ "build": 100,
+ "summary": "Shows what's keeping your Mac busy. Each program is explained in plain words.",
+ "infoPlist": {
+  "LSUIElement": true
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "summary": "The first release.",
+ "ships": [],
+ "fixes": [
+  "Zips without __MACOSX, .DS_Store and ._ files",
+  "A clean copy of a zip you were sent, also one with a password",
+  "Clears USB sticks and folders, after showing what it found",
+  "Names with accents arrive whole on Windows"
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "name": "KeepMic",
+ "slug": "keepmic",
+ "bundleId": "app.graftandcraft.keepmic",
+ "minimumSystem": "14.0",
+ "version": "1.0.0",
+ "build": 100,
+ "summary": "Keeps your microphone when AirPods connect. The AirPods then keep their full sound.",
+ "infoPlist": {
+  "LSUIElement": true
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "name": "PagePile",
+ "slug": "pagepile",
+ "bundleId": "app.graftandcraft.pagepile",
+ "minimumSystem": "14.0",
+ "version": "1.0.0",
+ "build": 100,
+ "summary": "Turns pictures and PDFs into one PDF. Drop them, put them in order, save.",
+ "infoPlist": {
+  "CFBundleDocumentTypes": [
+   {
+    "CFBundleTypeName": "Pictures and PDFs",
+    "CFBundleTypeRole": "Viewer",
+    "LSHandlerRank": "Alternate",
+    "LSItemContentTypes": [
+     "public.image",
+     "com.adobe.pdf"
+    ]
+   }
+  ],
+  "NSDownloadsFolderUsageDescription": "PagePile adds the files you chose there.",
+  "NSDesktopFolderUsageDescription": "PagePile adds the files you chose there.",
+  "NSDocumentsFolderUsageDescription": "PagePile adds the files you chose there.",
+  "NSRemovableVolumesUsageDescription": "PagePile adds the files you chose there.",
+  "NSNetworkVolumesUsageDescription": "PagePile adds the files you chose there."
+ }
+}

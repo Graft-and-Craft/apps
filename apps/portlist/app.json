@@ -1,0 +1,12 @@
+{
+ "name": "PortList",
+ "slug": "portlist",
+ "bundleId": "app.graftandcraft.portlist",
+ "minimumSystem": "14.0",
+ "version": "1.0.0",
+ "build": 100,
+ "summary": "Shows which app is using each port. Open it, copy its address or stop it.",
+ "infoPlist": {
+  "LSUIElement": true
+ }
+}

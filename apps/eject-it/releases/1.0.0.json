@@ -1,0 +1,10 @@
+{
+ "summary": "The first release.",
+ "ships": [],
+ "fixes": [
+  "Name each program that's using a disk, and the file or folder it has open",
+  "Quit that program, or close the shell that's in a folder on the disk",
+  "Eject one disk or all of them",
+  "Force Eject, after a warning about unsaved work"
+ ]
+}

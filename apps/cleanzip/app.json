@@ -1,0 +1,16 @@
+{
+ "name": "CleanZip",
+ "slug": "cleanzip",
+ "bundleId": "app.graftandcraft.cleanzip",
+ "minimumSystem": "14.0",
+ "version": "1.0.0",
+ "build": 100,
+ "summary": "Makes zips without the extra Mac files. Clears them off USB sticks too.",
+ "infoPlist": {
+  "NSDownloadsFolderUsageDescription": "CleanZip works on the files you chose there.",
+  "NSDesktopFolderUsageDescription": "CleanZip works on the files you chose there.",
+  "NSDocumentsFolderUsageDescription": "CleanZip works on the files you chose there.",
+  "NSRemovableVolumesUsageDescription": "CleanZip works on the files you chose there.",
+  "NSNetworkVolumesUsageDescription": "CleanZip works on the files you chose there."
+ }
+}

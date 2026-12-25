@@ -1,0 +1,10 @@
+{
+ "summary": "The first release.",
+ "ships": [],
+ "fixes": [
+  "Arrow keys and Space go through the folder",
+  "Order by name, newest or oldest",
+  "JPEG, PNG, HEIC, WebP, TIFF, SVG and moving GIFs",
+  "Move to Trash, with Put Back"
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "name": "SpaceBack",
+ "slug": "spaceback",
+ "bundleId": "app.graftandcraft.spaceback",
+ "minimumSystem": "14.0",
+ "version": "1.0.0",
+ "build": 100,
+ "summary": "Shows what's filling your Mac. Moves what's safe to clear to the Trash.",
+ "infoPlist": {
+  "NSDownloadsFolderUsageDescription": "SpaceBack measures how much space it takes.",
+  "NSDocumentsFolderUsageDescription": "SpaceBack measures how much space it takes.",
+  "NSDesktopFolderUsageDescription": "SpaceBack measures how much space it takes.",
+  "NSRemovableVolumesUsageDescription": "SpaceBack measures how much space it takes.",
+  "NSNetworkVolumesUsageDescription": "SpaceBack measures how much space it takes."
+ }
+}

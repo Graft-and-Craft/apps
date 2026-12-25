@@ -1,0 +1,11 @@
+{
+ "summary": "The first release.",
+ "ships": [],
+ "fixes": [
+  "Changed words marked inside the line",
+  "Text from PDF and Word files",
+  "Folders: changed, only left, only right",
+  "Ignore spaces, or show only the changes",
+  "Copy the changes as a patch for git"
+ ]
+}

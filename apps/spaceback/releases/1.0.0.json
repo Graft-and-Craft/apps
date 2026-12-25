@@ -1,0 +1,10 @@
+{
+ "summary": "The first release.",
+ "ships": [],
+ "fixes": [
+  "Says what each kind of file is and what clearing it does",
+  "Leaves the caches of open apps alone",
+  "Moves things to the Trash, so you can put them back",
+  "Largest folders first, level by level"
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "name": "DiffDrop",
+ "slug": "diffdrop",
+ "bundleId": "app.graftandcraft.diffdrop",
+ "minimumSystem": "14.0",
+ "version": "1.0.0",
+ "build": 100,
+ "summary": "Shows what changed between two files. Works for folders, PDF and Word files too.",
+ "infoPlist": {
+  "NSDownloadsFolderUsageDescription": "DiffDrop compares the files you chose there.",
+  "NSDesktopFolderUsageDescription": "DiffDrop compares the files you chose there.",
+  "NSDocumentsFolderUsageDescription": "DiffDrop compares the files you chose there.",
+  "NSRemovableVolumesUsageDescription": "DiffDrop compares the files you chose there.",
+  "NSNetworkVolumesUsageDescription": "DiffDrop compares the files you chose there."
+ }
+}

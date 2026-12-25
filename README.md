@@ -1,19 +1,31 @@
 # Graft & Craft apps
 
-Small, free, open-source Mac apps, each one built because someone asked for it on
-[graftandcraft.app](https://graftandcraft.app). People post a request, like it and add the features it should have,
+Small, free, open-source Mac apps, each one built for a problem people have written about. New ones
+start as a request on [graftandcraft.app](https://graftandcraft.app). People post a request, like it and add the features it should have,
 and the app gets built here.
 
 | App | What it does |
 |---|---|
 | [OpenClipboard](apps/openclipboard) | Remembers your last 100 copies. Press ⌃⌘Z to paste any of them. |
+| [Eject It](apps/eject-it) | Shows what's using a disk, so you can eject it. |
+| [PagePile](apps/pagepile) | Puts pictures and PDFs into one PDF, in the order you choose. |
+| [WhatsBusy](apps/whatsbusy) | Shows what's keeping your Mac busy, in plain words. |
+| [PortList](apps/portlist) | Shows which app is using each port, and stops it. |
+| [HiddenSwitches](apps/hiddenswitches) | Mac settings that otherwise need Terminal, as switches you can undo. |
+| [KeepMic](apps/keepmic) | Keeps your Mac's microphone when AirPods connect, so they keep their full sound. |
+| [DiffDrop](apps/diffdrop) | Shows what changed between two files or two folders. |
+| [NextPic](apps/nextpic) | Open one picture, then see the whole folder with the arrow keys. |
+| [CleanZip](apps/cleanzip) | Makes zips without the extra Mac files, and clears them off USB sticks. |
+| [SpaceBack](apps/spaceback) | Shows what's filling your Mac, and moves what's safe to the Trash. |
 
 ![OpenClipboard's strip of recent copies: a link, code, a message, a colour, a picture and an address](apps/openclipboard/screenshots/demo.png)
 
 Every app updates itself through [Sparkle](https://sparkle-project.org) and has the same
 Graft & Craft menu section: its version, Check for Updates…, Install Updates Automatically,
 What's New & Release Notes, and Suggest a Feature…. That shared part is **CraftKit**
-(`craftkit/Sources/CraftKit.swift`), compiled into every app.
+(`craftkit/Sources/CraftKit.swift`), compiled into every app. Beside it are the parts most apps need:
+`AppShell.swift` (window, menus, menu-bar panel, screenshots, and self-tests that press real buttons)
+and `Processes.swift` (running programs, their open files and ports).
 
 Everything builds with the Xcode Command Line Tools (`xcode-select --install`) and the system
 Python 3. No Xcode project, no package manager.
@@ -45,7 +57,7 @@ That makes `apps/menu-timer/` from `templates/app/`:
   the request thread, and any extra Info.plist keys
 - `Sources/main.swift`: a menu-bar app with the shared menu section already in place
 - `Sources/SelfTest.swift`: `--selftest` checks that the full test tier runs
-- `Resources/AppIcon.icns`: the Graft & Craft icon, until the app has its own
+- `Resources/AppIcon.icns`: the Graft & Craft icon, until the app has its own (`tools/make-icons.swift` draws them)
 - `releases/`: one notes file per version
 
 The slug is also the app's web address: `graftandcraft.app/apps/<slug>`.

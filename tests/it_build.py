@@ -5,11 +5,12 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 
 from tests.helpers import ROOT, rm
 
 sys.path.insert(0, os.path.join(ROOT, "tools"))
-from gctools import build  # noqa: E402
+from gctools import apps, build  # noqa: E402
 
 
 class BuildOpenClipboard(unittest.TestCase):
@@ -47,6 +48,26 @@ class BuildOpenClipboard(unittest.TestCase):
         p = subprocess.run([exe, "--selftest"], capture_output=True, text=True, timeout=300)
         self.assertEqual(p.returncode, 0, p.stdout[-3000:])
         self.assertIn("ALL PASSED", p.stdout)
+
+
+class EveryApp(unittest.TestCase):
+    def test_builds_and_passes_its_self_test(self):
+        def check(app):
+            out = tempfile.mkdtemp(prefix=f"gc-{app.slug}-")
+            try:
+                bundle = build.build(ROOT, app.slug, out_dir=out, site="http://localhost:3100", sign_identity="-")
+                exe = os.path.join(bundle, "Contents", "MacOS", app.executable)
+                p = subprocess.run([exe, "--selftest"], capture_output=True, text=True, timeout=300)
+                failed = [line for line in p.stdout.splitlines() if line.startswith("FAIL")]
+                return app.slug, p.returncode == 0 and "ALL PASSED" in p.stdout, "\n".join(failed) + p.stderr[-1000:]
+            finally:
+                rm(out)
+
+        others = [a for a in apps.all_apps(ROOT) if a.slug != "openclipboard"]   # has its own class above
+        with ThreadPoolExecutor(3) as pool:
+            for slug, ok, why in pool.map(check, others):
+                with self.subTest(app=slug):
+                    self.assertTrue(ok, why)
 
 
 class BuildWithoutSite(unittest.TestCase):

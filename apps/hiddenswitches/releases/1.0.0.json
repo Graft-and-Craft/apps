@@ -1,0 +1,11 @@
+{
+ "summary": "The first release.",
+ "ships": [],
+ "fixes": [
+  "Home and End go to the start and end of the line",
+  "A hidden Dock that shows without the wait",
+  "No .DS_Store files on network folders",
+  "Window screenshots without the shadow, or saved as JPEG",
+  "Undo All puts back every setting as it was"
+ ]
+}

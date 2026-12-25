@@ -1,0 +1,10 @@
+{
+ "summary": "The first release.",
+ "ships": [],
+ "fixes": [
+  "The busiest programs, with an app's helpers added together",
+  "Plain explanations for 81 of macOS's own programs",
+  "Look up any name, like rapportd",
+  "Quit an app from the list; parts of macOS can't be quit by accident"
+ ]
+}
