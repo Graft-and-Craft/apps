@@ -1,6 +1,6 @@
 # PagePile
 
-Turns pictures and PDFs into one PDF. Drop them, put them in order, save.
+Combines pictures and PDFs into one PDF. Drop them, put them in order, save.
 
 ![PagePile with made-up data](screenshots/demo.png)
 

@@ -8,7 +8,7 @@ and the app gets built here.
 |---|---|
 | [OpenClipboard](apps/openclipboard) | Remembers your last 100 copies. Press ⌃⌘Z to paste any of them. |
 | [Eject It](apps/eject-it) | Shows what's keeping a disk busy. Quit that program, then eject the disk. |
-| [PagePile](apps/pagepile) | Turns pictures and PDFs into one PDF. Drop them, put them in order, save. |
+| [PagePile](apps/pagepile) | Combines pictures and PDFs into one PDF. Drop them, put them in order, save. |
 | [WhatsBusy](apps/whatsbusy) | Shows what's keeping your Mac busy. Each program is explained in plain words. |
 | [PortList](apps/portlist) | Shows which app is using each port. Open it, copy its address or stop it. |
 | [HiddenSwitches](apps/hiddenswitches) | Mac settings that need Terminal, as switches. Off puts back what you had. |
