@@ -21,6 +21,16 @@ enum SelfTest {
         t.equal("the busiest helper comes first", both[0].programs, ["Google Chrome Helper", "Google Chrome"])
         t.check("tells macOS's own from yours", Busy.isSystem("/usr/libexec/rapportd") && Busy.isSystem("kernel_task") && !Busy.isSystem("/usr/bin/yes") && !Busy.isSystem("/System/Applications/Music.app/Contents/MacOS/Music") && !Busy.isSystem("/opt/homebrew/bin/node") && !Busy.isSystem("/System/Cryptexes/App/System/Applications/Safari.app/Contents/MacOS/Safari") && Busy.isSystem("/System/Library/CoreServices/Finder.app/Contents/MacOS/Finder"))
         t.check("an app isn't called part of macOS", !both[0].isSystem && both[1].isSystem)
+        // The Mac's own program and a simulator's copy of it, in both orders.
+        let own = "501 0:01.00 512 /System/Library/PrivateFrameworks/PhotoAnalysis.framework/Versions/A/Support/photoanalysisd"
+        let copy = "501 0:01.00 512 /Library/Developer/CoreSimulator/Volumes/iOS/RuntimeRoot/System/Library/PrivateFrameworks/PhotoAnalysis.framework/Support/photoanalysisd"
+        for (first, second) in [(own, copy), (copy, own)] {
+            let text = "20 \(first)\n21 \(second)"
+            let two = Busy.compare(Busy.parse(text, at: start), Busy.parse(text, at: start.addingTimeInterval(2)), me: 501)
+            t.equal("macOS's program and a simulator's copy are two rows", two.map(\.isSystem).sorted { $0 && !$1 }, [true, false])
+            t.check("each row has only its own programs", two.allSatisfy { $0.pids.count == 1 } && Set(two.map(\.id)).count == 2)
+            t.equal("only macOS's own gets the explanation", two.filter { Busy.plain($0).hasPrefix("Photos,") }.map(\.isSystem), [true])
+        }
 
         // A real program that keeps one core busy.
         let yes = Process()
@@ -52,14 +62,14 @@ enum SelfTest {
         t.check("Quit stops it", t.wait { !yes.isRunning })
         model.search = "photoanal"
         t.settle()
-        model.open = model.shown.first?.id ?? "photoanalysisd"
+        model.open = model.shown.first(where: \.isSystem)?.id ?? "photoanalysisd"
         t.check("looks up a name, running or not", t.labels(in: window).contains { $0.hasPrefix("New pictures arrived") }, t.labels(in: window).joined(separator: " | "))
         model.search = "zzqq"
         t.check("says when it doesn't know", t.labels(in: window).contains { $0.contains("doesn't know it") })
         window.close()
         if let server = model.items.first(where: { $0.name == "WindowServer" }) {
             model.quit(server)
-            t.check("never quits part of macOS", !model.asked.contains("WindowServer"))
+            t.check("never quits part of macOS", !model.asked.contains(server.id))
         }
 
         // The words.

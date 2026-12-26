@@ -65,9 +65,12 @@ enum Busy {
             let program = (row.path as NSString).lastPathComponent
             // An app under /System/Library is part of macOS, so it keeps its own row and explanation.
             let bundle = Processes.appBundle(in: row.path)
-            let id = bundle ?? program
+            // A simulator runs its own copy of many macOS programs, under the same names. They get separate rows:
+            // one row would explain, and offer to quit, both as if they were the same program.
+            let system = isSystem(row.path)
+            let id = bundle ?? (system ? "macOS/" + program : program)
             let name = bundle.map { (($0 as NSString).lastPathComponent as NSString).deletingPathExtension } ?? program
-            var item = items[id] ?? BusyItem(id: id, name: name, bundle: bundle, percent: 0, memory: 0, pids: [], programs: [], isMine: row.uid == me, isSystem: isSystem(row.path))
+            var item = items[id] ?? BusyItem(id: id, name: name, bundle: bundle, percent: 0, memory: 0, pids: [], programs: [], isMine: row.uid == me, isSystem: system)
             item.percent += percent
             item.memory += row.memory
             item.pids.append(pid)
@@ -162,7 +165,8 @@ final class BusyModel: ObservableObject {
     var notRunning: [String] {
         let word = search.trimmingCharacters(in: .whitespaces).lowercased()
         guard word.count > 1 else { return [] }
-        let here = Set(shown.flatMap(\.programs) + shown.map(\.name))
+        let running = shown.filter(\.isSystem)   // only macOS's own copy is explained in its row
+        let here = Set(running.flatMap(\.programs) + running.map(\.name))
         return Array(Explanations.names.filter { name in name.lowercased().contains(word) && !here.contains { $0.hasPrefix(name) } }.prefix(5))
     }
 
