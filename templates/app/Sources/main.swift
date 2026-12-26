@@ -1,6 +1,6 @@
 import AppKit
 
-/// {{NAME}}: a Graft & Craft app, built for the request in thread {{THREAD}}.
+/// {{NAME}}: a Graft & Craft app, built for request {{THREAD}}.
 ///
 /// It starts as a menu-bar app with the shared Graft & Craft menu section (version, updates,
 /// What's New, Suggest a Feature). Put the app's own work in new files under Sources/ and its

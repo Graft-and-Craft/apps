@@ -5,7 +5,7 @@ import Sparkle
 ///
 /// - Updates through Sparkle: a daily check, "Check for Updates…", and an "Install Updates
 ///   Automatically" toggle (off by default).
-/// - The links back to the app's page on Graft & Craft, where its request thread, release notes
+/// - The links back to the app's page on Graft & Craft, where its request, release notes
 ///   and thank-you board live.
 ///
 /// Everything comes from Info.plist, which `./gc build` writes from the app's app.json:

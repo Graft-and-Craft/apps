@@ -1,8 +1,8 @@
 # Graft & Craft apps
 
-Small, free, open-source Mac apps, each one built for a problem people have written about. New ones
-start as a request on [graftandcraft.app](https://graftandcraft.app). People post a request, like it and add the features it should have,
-and the app gets built here.
+Small, free, open-source Mac apps, each one built for a problem people have written about. A new one
+starts as a request on [graftandcraft.app](https://graftandcraft.app): people like it, add the features it
+should have, and the app gets built here.
 
 | App | What it does |
 |---|---|
@@ -20,7 +20,10 @@ and the app gets built here.
 
 ![OpenClipboard's strip of recent copies: a link, code, a message, a colour, a picture and an address](apps/openclipboard/screenshots/demo.png)
 
-Every app updates itself through [Sparkle](https://sparkle-project.org) and has the same
+There's nothing to download yet: the first downloads come once Apple has checked them. Until then you can
+[build any app yourself](#build-and-try-it).
+
+Every released app updates itself through [Sparkle](https://sparkle-project.org) and has the same
 Graft & Craft menu section: its version, Check for Updates…, Install Updates Automatically,
 What's New & Release Notes, and Suggest a Feature…. That shared part is **CraftKit**
 (`craftkit/Sources/CraftKit.swift`), compiled into every app. Beside it are the parts most apps need:
@@ -54,7 +57,7 @@ permissions across rebuilds. Without it, builds are signed ad hoc and still run.
 That makes `apps/menu-timer/` from `templates/app/`:
 
 - `app.json`: name, bundle ID (`app.graftandcraft.<slug>`), minimum macOS, version, build,
-  the request thread, and any extra Info.plist keys
+  the request's number on the site (`thread`), and any extra Info.plist keys
 - `Sources/main.swift`: a menu-bar app with the shared menu section already in place
 - `Sources/SelfTest.swift`: `--selftest` checks that the full test tier runs
 - `Resources/AppIcon.icns`: the Graft & Craft icon, until the app has its own (`tools/make-icons.swift` draws them)
@@ -70,7 +73,7 @@ The slug is also the app's web address: `graftandcraft.app/apps/<slug>`.
 
 This builds `build/Menu Timer.app`, quits the running copy, installs it to `~/Applications` and opens it.
 Without `--install` it only builds. A plain build has no update feed, so it never checks for updates;
-`--site http://localhost:3100` builds one that updates from the local website.
+`--site http://localhost:3100` builds one that updates from a website running on your Mac.
 
 ## Screenshot it
 
@@ -103,8 +106,8 @@ build real apps and run their self-tests. Reports go to `test-reports/`, which g
    (a whole number that only goes up, what Sparkle compares).
 2. Write `apps/<slug>/releases/<version>.json`. `ships` names the features this version builds, so
    the website can mark them built on the app's request. Each entry must be a feature that is still
-   Crafting on that request (`requirement` is its `R-` number, `thread` the request, `comment` the
-   reply it came with), or the website rejects the release; work nobody suggested as a feature goes
+   Crafting on that request (`requirement` is its `R-` number, `thread` the request's number,
+   `comment` the reply it came with), or the website rejects the release; work nobody suggested as a feature goes
    under `fixes` (or suggest the feature on the site first):
 
    ```json
@@ -133,7 +136,9 @@ $GC_RELEASES/<slug>/            (default ~/workspaces/graftandcraft-releases)
 ```
 
 The website serves `appcast.xml` at `/apps/<slug>/appcast.xml` and the zip at
-`/download/<slug>/<version>`. Set `GC_SITE` (default `http://localhost:3100`) to build for another host.
+`/download/<slug>/<version>`. Without
+`GC_SITE` an app looks for updates on `http://localhost:3100`, to try a release on your own Mac. For a
+release people download, set `GC_SITE=https://graftandcraft.app`.
 
 ### The signing key
 
@@ -145,7 +150,7 @@ never committed or exported; `vendor/sparkle/bin/sign_update` reads it from ther
 
 ```
 apps/<slug>/          one folder per app
-craftkit/             code every app shares (updates, the Graft & Craft menu section)
+craftkit/             code the apps share: updates, menus, windows, self-tests, running programs
 templates/app/        what ./gc new copies
 tools/gctools/        the ./gc commands (Python standard library only)
 tests/                test_*.py fast, it_*.py full

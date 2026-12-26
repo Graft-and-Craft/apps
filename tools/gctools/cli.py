@@ -22,7 +22,7 @@ def main(argv, root):
     n = sub.add_parser("new", help="start a new app from templates/app")
     n.add_argument("slug", help="lowercase-with-dashes; also the web address: /apps/<slug>")
     n.add_argument("name", help='the name people see, e.g. "Menu Timer"')
-    n.add_argument("--thread", type=int, default=0, help="the request thread number on the site")
+    n.add_argument("--thread", type=int, default=0, help="the request's number on the site")
     n.add_argument("--summary", default="", help="one line for the app page and README")
 
     r = sub.add_parser("release", help="build, sign and publish a version into the releases folder")

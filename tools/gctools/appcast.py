@@ -24,7 +24,7 @@ def parse_signature(text):
 
 
 def notes_html(rel):
-    ships = "".join(f'<li>{html.escape(s["title"])} <span class="from">from Thread #{int(s["thread"])}</span></li>'
+    ships = "".join(f'<li>{html.escape(s["title"])} <span class="from">from Request #{int(s["thread"])}</span></li>'
                     for s in rel.get("ships", []))
     fixes = "".join(f"<li>{html.escape(f)}</li>" for f in rel.get("fixes", []))
     return ("<!doctype html><meta charset=utf-8><style>body{font:13px -apple-system,sans-serif;margin:12px;color:#1d1d1f}"

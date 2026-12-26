@@ -1,7 +1,7 @@
 # Security
 
 Found a security problem in one of these apps or in the build and update tools? Please report it
-privately, not in a public issue or on the forum:
+privately, not in a public issue or on the website:
 
 **https://github.com/Graft-and-Craft/apps/security/advisories/new**
 

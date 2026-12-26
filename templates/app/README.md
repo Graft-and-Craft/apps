@@ -2,7 +2,7 @@
 
 {{SUMMARY}}
 
-Requested in thread {{THREAD}} on [Graft & Craft](https://graftandcraft.app/apps/{{SLUG}}). Open source (MIT).
+Built for request {{THREAD}} on [Graft & Craft](https://graftandcraft.app/apps/{{SLUG}}). Open source (MIT).
 
 ## Build from source
 

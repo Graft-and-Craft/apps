@@ -62,7 +62,7 @@ class AppcastTests(unittest.TestCase):
         self.assertEqual(item.find(f"{SPARKLE}minimumSystemVersion").text, "14.0")
         desc = item.find("description").text
         self.assertIn("Pin &lt;clips&gt; &amp; more", desc)
-        self.assertIn("from Thread #1", desc)
+        self.assertIn("from Request #1", desc)
         self.assertIn("No more jumps", desc)
 
     def test_folders_without_a_signature_are_skipped(self):
