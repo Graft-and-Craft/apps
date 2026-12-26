@@ -1,0 +1,55 @@
+# Looks for security bugs in the Swift and Python code, on every push to main, on pull requests, and weekly.
+# Results: the repo's Security tab. GitHub's automatic setup can't build these apps (there is no Xcode
+# project or Swift package), so Swift is built here with ./gc. It needs no secrets: the apps are signed ad hoc.
+name: CodeQL
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "23 9 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: codeql-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  analyze:
+    name: Analyze (${{ matrix.language }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120 # CodeQL watches every compile, so the Swift build took 36 minutes for 11 apps
+    permissions:
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: python
+            os: ubuntu-latest
+            build-mode: none
+          - language: swift
+            os: macos-26
+            build-mode: manual
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: ${{ matrix.build-mode }}
+      - name: Build every app
+        if: matrix.language == 'swift'
+        run: |
+          for app in apps/*/app.json; do
+            ./gc build "$(basename "$(dirname "$app")")"
+          done
+      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          category: /language:${{ matrix.language }}
